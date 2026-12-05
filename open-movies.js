@@ -14,15 +14,24 @@ const MOVIES = [
     description: 'A group of warriors and scientists try to save the world.' },
   { id: 'ed', file: 'ElephantsDream', title: 'Elephants Dream', year: 2006,
     description: 'Two strange characters explore a surreal machine world.' },
+  { id: 'flower', title: 'Flower (test clip)', year: 2020,
+    video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+    description: 'A short public-domain clip. Use it to check that the player works.' },
 ];
 
+function placeholder(text, w, h) {
+  return (
+    'https://placehold.co/' + w + 'x' + h + '/1A1A1A/FF8A00/png?text=' +
+    encodeURIComponent(text)
+  );
+}
+
 function toItem(m) {
-  const image = BASE + 'images/' + m.file + '.jpg';
   return {
     id: m.id,
     title: m.title,
-    cover: image,
-    banner: image,
+    cover: placeholder(m.title, 400, 600),
+    banner: placeholder(m.title, 1280, 720),
     format: 'MOVIE',
     year: m.year,
   };
@@ -61,6 +70,7 @@ module.exports = {
   },
 
   async getVideo(id, episode) {
-    return { url: BASE + find(id).file + '.mp4' };
+    const m = find(id);
+    return { url: m.video || BASE + m.file + '.mp4' };
   },
 };

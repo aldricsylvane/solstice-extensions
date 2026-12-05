@@ -4,7 +4,7 @@
     {
       "id": "open-movies",
       "name": "Open Movies (demo)",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "description": "Free open movies made by the Blender Foundation. For testing the player.",
       "url": "open-movies.js"
     }
